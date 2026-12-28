@@ -1,0 +1,61 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — TallyShot</title>
+<style>
+:root{--bg:#0b0d10;--fg:#e8edf2;--muted:#9aa6b2;--line:#1e252d;--accent:#00C896}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--fg:#111821;--muted:#56616d;--line:#e3e8ee;--accent:#00916d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:20px;margin:36px 0 8px}a{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:color-mix(in srgb,var(--line) 60%,transparent)}li{margin:4px 0}.meta p{margin:2px 0;color:var(--muted)}
+nav{font-size:14px;margin-bottom:24px}nav a{margin-right:16px}
+</style></head><body><main>
+<nav><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+<h1>Privacy Policy — TallyShot</h1>
+<p><strong>Effective date:</strong> 28 December 2026 <strong>Last updated:</strong> 28 December 2026 <strong>Publisher:</strong> Reece Shaw (United Kingdom) <strong>Contact:</strong> <a href="mailto:tallyshotapp@gmail.com">tallyshotapp@gmail.com</a></p>
+<p>This is the privacy policy for <strong>TallyShot</strong>, an app for iPhone and Android that scans receipts and product barcodes and tracks expenses on your device.</p>
+<p>This policy is written to reflect what TallyShot actually does, not boilerplate. If anything below stops being true, we will update this page and change the "Last updated" date.</p>
+<hr>
+<h2>1. What we collect</h2>
+<p><strong>TallyShot does not require an account.</strong> You do not give us an email, password, name or phone number to use the app.</p>
+<p>The app stores the following data <strong>on your device only</strong>:</p>
+<ul><li>Receipt photos you take or import</li><li>Receipt details you save (merchant, date, amounts, line items, category, notes, payment method, tax-deductible flag)</li><li>Your settings (region, tax mode, currency, theme, AI scan counter, scanner preferences)</li><li>Any ingredients or allergens you choose to flag in Settings, so scans can highlight them. This list never leaves your device; matching happens locally</li><li>A cache of product barcodes you have scanned and the product details found for them</li><li>Your scan history: the products you have scanned and when</li></ul>
+<p>This data lives in a database and image files in the app's private storage. <strong>We do not keep a server-side copy of any of it.</strong></p>
+<hr>
+<h2>2. What gets sent to third parties (and what doesn't)</h2>
+<p><strong>We ask first.</strong> TallyShot asks for your permission before the first photo is sent to the AI. If you say no, you can still type receipts in by hand. You can change your answer at any time in Settings → Privacy &amp; data.</p>
+<p><strong>AI receipt reading.</strong> When you scan a receipt, TallyShot sends the <strong>receipt photo</strong> (resized and compressed) and your tax mode to our <strong>Cloudflare Worker server</strong>, which forwards it to <strong>Anthropic's Claude API</strong> for text extraction and returns the result to your phone. Our server <strong>does not log or store</strong> the image or the result. Anthropic's handling is governed by the <a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a>.</p>
+<p><strong>AI assist in the camera.</strong> This is off unless you turn it on, or tap to find a receipt. While it is on and you are lining up a receipt, small camera pictures are sent the same way every few seconds, to find the edges of the paper.</p>
+<p><strong>Barcode lookups.</strong> When you scan a product barcode, TallyShot sends <strong>only the barcode digits</strong> to free public product databases: the <strong>Open Food Facts</strong> family (<a href="https://world.openfoodfacts.org/privacy">privacy policy</a>) and <strong>UPCitemdb</strong> (<a href="https://www.upcitemdb.com/wp/docs/main/terms-of-service/">terms</a>). If no database knows the product, you can optionally ask our AI proxy for a best guess, which again sends only the digits.</p>
+<p><strong>Ingredient photos.</strong> Only if you tap <strong>"Photograph the ingredients"</strong> is a photo of the pack sent to our AI proxy to be read, with the same handling as receipt photos.</p>
+<p><strong>Scan limits.</strong> To stop misuse, our server counts scans per internet connection. It keeps a scrambled form of your IP address, not the address itself, and deletes the counts after the end of each day.</p>
+<p><strong>Subscriptions.</strong> If you subscribe to TallyShot Pro, payment is handled entirely by <strong>Apple (App Store)</strong> or <strong>Google (Google Play)</strong>. We never see your card details. We use <strong>RevenueCat</strong> to check whether your subscription is active. RevenueCat receives an anonymous app user ID, your purchase receipts, and basic device and app information (such as OS version and app version), and does not receive your receipts, photos or expense data. See the <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>.</p>
+<p><strong>App updates.</strong> TallyShot checks Expo's update service (EAS Update) for bug-fix updates. That request includes technical details such as the app version, platform and update channel, and no personal or receipt data. See the <a href="https://expo.dev/privacy">Expo Privacy Policy</a>.</p>
+<p><strong>No advertising, analytics or tracking SDKs</strong> are included, and we do not track you across other companies' apps or websites.</p>
+<p>If you use the app offline (for example, manual receipt entry), no data leaves your device.</p>
+<hr>
+<h2>3. Where data is stored and for how long</h2>
+<table><thead><tr><th>Data</th><th>Where</th><th>Retention</th></tr></thead><tbody><tr><td>Receipt photos and records, settings, scan history, product cache</td><td>Your device</td><td>Until you delete them or uninstall the app</td></tr><tr><td>AI extraction request</td><td>Cloudflare Worker → Anthropic Claude API</td><td>Not stored by us. Anthropic's retention policy applies to the request</td></tr><tr><td>Scan counts (scrambled IP address)</td><td>Our Cloudflare server</td><td>Deleted after the end of each day</td></tr><tr><td>Barcode lookup (digits only)</td><td>Open Food Facts / UPCitemdb</td><td>Standard web-server handling by those services; no personal data attached</td></tr><tr><td>Subscription status</td><td>Apple / Google, and RevenueCat</td><td>As set out in their policies, for as long as needed to provide the subscription</td></tr></tbody></table>
+<p>Uninstalling TallyShot removes everything stored on your device.</p>
+<hr>
+<h2>4. Your rights</h2>
+<p>Under UK data protection law you have rights to access, correct and delete your personal data. Because your data stays on your device, you can exercise most of them directly:</p>
+<ul><li><strong>View, edit or delete any receipt</strong> in the app</li><li><strong>Delete all data</strong> in one tap (Settings → Delete all data)</li><li><strong>Export your data</strong> as a PDF, or as CSV with Pro (Settings → Export receipts)</li><li><strong>Say no to AI processing</strong>, or turn it off later, in Settings → Privacy &amp; data</li></ul>
+<p>Manage or cancel a subscription in your <strong>Apple ID settings</strong> (iPhone) or the <strong>Google Play Store → Subscriptions</strong> (Android). For anything else, email us at the address at the top of this page. You can also complain to the UK Information Commissioner's Office (ico.org.uk).</p>
+<hr>
+<h2>5. Children</h2>
+<p>TallyShot is not directed at children under 13, and we do not knowingly collect data from children.</p>
+<hr>
+<h2>6. Permissions</h2>
+<ul><li><strong>Camera:</strong> to photograph receipts and scan barcodes, only while the Scan screen is open.</li><li><strong>Photos:</strong> only when you tap "Choose from Gallery", through the system photo picker. The app does not get general access to your library.</li><li><strong>Internet:</strong> for AI extraction, barcode lookups and subscription checks.</li></ul>
+<p>TallyShot does <strong>not</strong> request location, microphone, contacts or phone-state access.</p>
+<hr>
+<h2>7. Security</h2>
+<p>All traffic to our proxy uses <strong>HTTPS</strong>. The Anthropic API key lives only on the server and never on your device. Local data sits in the app's private, sandboxed storage.</p>
+<hr>
+<h2>8. Changes to this policy</h2>
+<p>If we change this policy, we will update the "Last updated" date. Material changes, such as adding a new third-party service, will be noted in the app's release notes.</p>
+<hr>
+<h2>9. Contact</h2>
+<p>Questions about this policy or your data: <strong><a href="mailto:tallyshotapp@gmail.com">tallyshotapp@gmail.com</a></strong></p>
+</main></body></html>
